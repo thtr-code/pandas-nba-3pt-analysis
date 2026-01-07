@@ -48,7 +48,7 @@ team_map = {
 
 player_df = player_df[~player_df['Team'].isin(['2TM', '3TM'])]
 team_df['Team'] = team_df['Team'].map(team_map)
-player_df.fillna(0)
+player_df = player_df.fillna(0)
 
 
 merged_df = team_df.merge(player_df, on='Team', how='left')
@@ -64,6 +64,7 @@ final_df = merged_df.groupby('Team').agg({
 })
 final_df = final_df.merge(team_df[['Team', 'Rk']], on='Team', how='left')
 
+final_df = final_df[final_df['3PA_total'] > 0]
 final_df['3P_PCT'] = final_df['3P_total'] / final_df['3PA_total']
 
 final_df = final_df.sort_values('Rk', inplace=False, ascending=True)
